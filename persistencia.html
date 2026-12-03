@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persistencia y Acceso a Datos - Tutorial Móvil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #e3f2fd; /* Fondo azul claro */
+            color: #263238;
+        }
+
+        header {
+            background: #0d47a1;
+            color: #ffffff;
+            padding: 2.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        header p {
+            color: #bbdefb;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #1e88e5;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 28px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+            border-top: 5px solid #1976d2;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        h3.sub-def {
+            color: #0288d1;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-tipos {
+            color: #7b1fa2;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-mecanismos {
+            color: #c2185b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Recuadro con línea para imagen y link de YouTube */
+        .recurso-caja {
+            border: 2px solid #1565c0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 22px;
+            background-color: #f5faff;
+        }
+
+        .recurso-caja h3 {
+            color: #0d47a1;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #90caf9;
+            padding-bottom: 6px;
+        }
+
+        .recurso-caja img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 12px 0;
+            border: 1px solid #bbdefb;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .youtube-link:hover {
+            background-color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+
+            header h1 {
+                font-size: 1.55rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Persistencia y Acceso a Datos</h1>
+        <p>Almacenamiento local, bases de datos, ORM y consumo de servicios web en aplicaciones móviles</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="definicion">
+            <h2>Persistencia y Acceso a Datos</h2>
+
+            <h3 class="sub-def">Definición</h3>
+            <p>La persistencia de datos es la capacidad de una aplicación para guardar y recuperar información de forma permanente en medios de almacenamiento no volátiles (como la memoria interna del dispositivo o servidores remotos), de modo que los datos se conserven al cerrar la aplicación, reiniciar el equipo o perder la conexión a internet.</p>
+
+            <h3 class="sub-def">Características</h3>
+            <ul>
+                <li><strong>Durabilidad:</strong> La información permanece almacenada después de finalizar la ejecución de la app.</li>
+                <li><strong>Integridad y consistencia:</strong> Evita la pérdida o corrupción de datos ante cierres inesperados o fallos del sistema.</li>
+                <li><strong>Disponibilidad sin conexión (offline):</strong> Permite consultar o registrar información localmente cuando no hay red y sincronizarla después.</li>
+                <li><strong>Aislamiento y seguridad:</strong> Cada aplicación móvil trabaja en su propio espacio aislado (sandbox) y puede aplicar cifrado a datos sensibles.</li>
+            </ul>
+        </section>
+
+        <section id="formas">
+            <h3 class="sub-tipos">Formas de Persistencia en Dispositivos Móviles</h3>
+            <ul>
+                <li><strong>Archivos:</strong> Guardado directo en el sistema de archivos (texto plano, JSON, XML, binarios) o mediante sistemas clave-valor/preferencias (como <em>SharedPreferences</em> o <em>DataStore</em>) para ajustes ligeros, estados o configuraciones.</li>
+                <li><strong>Bases de datos locales:</strong> Motores embebidos dentro del dispositivo (como <strong>SQLite</strong> o <strong>Realm</strong>), ideales para información estructurada, consultas con filtros/relaciones y acceso rápido sin internet.</li>
+                <li><strong>Bases de datos remotas mediante servicios web:</strong> Los datos se almacenan en servidores o en la nube y la aplicación se comunica mediante APIs (REST, GraphQL o servicios cloud) para consultar, crear, actualizar o sincronizar registros.</li>
+            </ul>
+
+            <h3 class="sub-tipos">Tipos de Datos Almacenables Según la Forma de Persistencia</h3>
+            <ul>
+                <li><strong>Archivos:</strong> Cadenas de texto, pares clave-valor, documentos JSON o XML, registros (logs) y archivos binarios (imágenes, audios, respaldos).</li>
+                <li><strong>Bases de datos locales:</strong> Datos estructurados y relacionales (enteros, decimales, textos, fechas, booleanos, blobs) organizados en tablas, filas y columnas.</li>
+                <li><strong>Bases de datos remotas (vía servicios web):</strong> Objetos serializados (comúnmente en formato JSON), registros relacionales o documentales en servidor, archivos multimedia en la nube y datos de sesión/usuario.</li>
+            </ul>
+        </section>
+
+        <section id="mecanismos">
+            <h3 class="sub-mecanismos">Mecanismos de Control de Acceso a Medios Persistentes</h3>
+            <ul>
+                <li><strong>Biblioteca de clases:</strong> APIs nativas del lenguaje o framework (manejo de archivos, preferencias o clientes HTTP) que facilitan operaciones de lectura y escritura.</li>
+                <li><strong>Clases de SQLite:</strong> Interfaces como <em>SQLiteOpenHelper</em>, <em>SQLiteDatabase</em> y <em>Cursor</em> (en Android) para crear tablas, ejecutar sentencias SQL y leer resultados.</li>
+                <li><strong>Mapeo relacional de objetos (ORM):</strong> Herramientas como <strong>Room</strong> que vinculan clases y objetos de código con tablas y consultas SQL, reduciendo errores y facilitando el mantenimiento.</li>
+            </ul>
+
+            <h3 class="sub-mecanismos">Proceso de Autenticación y Consumo de Servicios Web</h3>
+            <ol>
+                <li><strong>Autenticación:</strong> El usuario envía sus credenciales (o inicio de sesión) mediante una petición segura (HTTPS) hacia el servicio de autenticación.</li>
+                <li><strong>Obtención de token:</strong> El servidor valida los datos y devuelve un token de acceso (como <strong>JWT</strong> u <strong>OAuth 2.0</strong>).</li>
+                <li><strong>Consumo de endpoints:</strong> La app realiza peticiones HTTP (GET, POST, PUT, DELETE) enviando el token en las cabeceras para acceder o modificar recursos.</li>
+                <li><strong>Procesamiento y respaldo:</strong> Se interpreta la respuesta (usualmente JSON), se validan códigos de estado y se guarda en caché o base de datos local lo necesario.</li>
+            </ol>
+
+            <h3 class="sub-def">Ejemplos Prácticos</h3>
+            <ul>
+                <li>Guardar el tema oscuro o preferencias de usuario en un archivo o sistema clave-valor local.</li>
+                <li>Almacenar un catálogo de productos o pedidos en <strong>SQLite / Room</strong> para consultarlo sin conexión.</li>
+                <li>Consultar y sincronizar registros desde una API REST protegida con autenticación por token.</li>
+            </ul>
+
+            <!-- RECUADRO CON LÍNEA PARA IMAGEN Y LINK DE YOUTUBE -->
+            <div id="recursos" class="recurso-caja">
+                <h3>Recurso Visual y Video de YouTube</h3>
+                <img src="persistencia.jpg" alt="Diagrama de persistencia de datos en aplicaciones móviles">
+
+                <p><strong>Video de YouTube:</strong> Ve el siguiente video a continuacion</p>
+                <a class="youtube-link" href="https://youtu.be/uwz76ky6SpA" target="_blank" rel="noopener noreferrer">
+                </a>
+                <script src="script.js"></script>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

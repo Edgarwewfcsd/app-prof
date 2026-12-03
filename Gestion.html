@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Sensores - Tutorial Móvil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #e3f2fd; /* Fondo azul claro */
+            color: #263238;
+        }
+
+        header {
+            background: #0d47a1;
+            color: #ffffff;
+            padding: 2.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        header p {
+            color: #bbdefb;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #1e88e5;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 28px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+            border-top: 5px solid #1976d2;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        h3.sub-def {
+            color: #0288d1;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-tipos {
+            color: #7b1fa2;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-proceso {
+            color: #c2185b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Recuadro con línea para imagen y link de YouTube */
+        .recurso-caja {
+            border: 2px solid #1565c0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 22px;
+            background-color: #f5faff;
+        }
+
+        .recurso-caja h3 {
+            color: #0d47a1;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #90caf9;
+            padding-bottom: 6px;
+        }
+
+        .recurso-caja img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 12px 0;
+            border: 1px solid #bbdefb;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .youtube-link:hover {
+            background-color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+
+            header h1 {
+                font-size: 1.55rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gestión de Sensores</h1>
+        <p>Captura de magnitudes físicas, tipos de sensores y ciclo de procesamiento en móviles</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="definicion">
+            <h2>Gestión de Sensores en Aplicaciones Móviles</h2>
+
+            <h3 class="sub-def">Definición de Sensores</h3>
+            <p>Los sensores en un dispositivo móvil son componentes de hardware (físicos o basados en software/sensores virtuales) encargados de detectar y medir cambios o magnitudes del entorno o del propio equipo —como movimiento, orientación, luz, proximidad o ubicación— y convertirlos en señales o datos digitales interpretables por el sistema operativo y las aplicaciones.</p>
+            <p>La <strong>gestión de sensores</strong> consiste en administrar correctamente su acceso, frecuencia de muestreo, lectura de valores y liberación de recursos para ofrecer funciones interactivas sin agotar la batería ni saturar el procesador.</p>
+        </section>
+
+        <section id="tipos">
+            <h3 class="sub-tipos">Tipos de Sensores en Dispositivos Móviles</h3>
+            <ul>
+                <li><strong>Sensores de movimiento:</strong> Miden fuerzas de aceleración y rotación del dispositivo. Incluyen el <em>acelerómetro</em> (aceleración lineal en ejes X, Y, Z, incluyendo gravedad), el <em>giroscopio</em> (velocidad de rotación angular) y el <em>vector de rotación</em> o gravedad.</li>
+                <li><strong>Sensores de posición:</strong> Determinan la ubicación geográfica o la orientación espacial respecto al campo magnético terrestre. Destacan el <em>magnetómetro</em> (brújula digital) y los sistemas de posicionamiento/geolocalización como <em>GPS</em> o sensores de proximidad.</li>
+                <li><strong>Sensores de entorno:</strong> Captan variables físicas del medio donde se encuentra el teléfono, tales como <em>luz ambiental</em> (ajuste automático de brillo), <em>proximidad</em> (apagar pantalla al acercar el equipo al oído en llamadas), <em>barómetro</em> (presión atmosférica), <em>temperatura</em> o <em>humedad</em>.</li>
+                <li><strong>Sensores biométricos y de interacción:</strong> Lectores de huella dactilar, reconocimiento facial o sensores de toque/gestos que aportan interacción y seguridad.</li>
+            </ul>
+        </section>
+
+        <section id="proceso">
+            <h3 class="sub-proceso">Proceso de Gestión de Sensores: Habilitación, Obtención y Procesamiento</h3>
+            <ol>
+                <li>
+                    <strong>Habilitación:</strong> Se comprueba si el sensor existe y está disponible en el dispositivo, se solicitan los permisos necesarios al usuario (por ejemplo, ubicación o actividad física) y se activa el sensor configurando su tasa de muestreo adecuada (lenta, normal, de juego o la más rápida posible) para cuidar el consumo energético.
+                </li>
+                <li>
+                    <strong>Obtención de información:</strong> Se registra un oyente (<em>listener</em>) o callback en el sistema que recibe los eventos cada vez que el sensor detecta un cambio o entrega una lectura periódica con sus valores (por ejemplo, componentes en los ejes <code>x</code>, <code>y</code>, <code>z</code> y marca de tiempo). Al salir de pantalla o terminar de usar el sensor, se debe desregistrar para evitar fugas y gasto de batería.
+                </li>
+                <li>
+                    <strong>Procesamiento de información:</strong> Los datos crudos de los sensores suelen contener ruido o variaciones bruscas, por lo que se aplican filtros (como promedio móvil, filtro paso bajo o paso alto), calibración o conversión de unidades para interpretarlos y disparar acciones útiles en la app (como detectar un giro, contar pasos, ajustar la interfaz o actualizar un mapa).
+                </li>
+            </ol>
+
+            <!-- RECUADRO CON LÍNEA PARA IMAGEN Y LINK DE YOUTUBE -->
+            <div id="recursos" class="recurso-caja">
+                <h3>Recurso Visual y Video de YouTube</h3>
+                <img src="gestion.avif" alt="Diagrama de gestión de sensores en dispositivos móviles">
+
+                <p><strong>Video de YouTube:</strong> Continua viendo el video para mas informacion</p>
+                <a class="youtube-link" href="https://youtu.be/EpAFFSu-RcU" target="_blank" rel="noopener noreferrer">
+                    Ver video en YouTube
+                </a>
+                <script src="script.js"></script>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

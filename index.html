@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Integral - Programación Móvil</title>
+    <style>
+        /* Estilos generales y fondo azul claro */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #e3f2fd; /* Fondo azul claro */
+            color: #263238;
+        }
+
+        header {
+            background: #0d47a1;
+            color: #ffffff;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #bbdefb;
+            margin-top: 5px;
+        }
+
+        /* Barra de Navegación */
+        nav {
+            background: #1565c0;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #1976d2;
+        }
+
+        /* Contenido Principal */
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+            border-top: 5px solid #1976d2;
+        }
+
+        /* Títulos principales */
+        h2 {
+            color: #0d47a1;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Subtítulos con diferentes colores personalizados */
+        .sub-def {
+            color: #0288d1; /* Azul brillante */
+            margin-top: 20px;
+            font-size: 1.25rem;
+        }
+
+        .sub-tipos {
+            color: #7b1fa2; /* Morado elegante */
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+
+        .sub-func {
+            color: #c2185b; /* Fucsia oscuro */
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #b0bec5;
+            margin: 25px 0;
+        }
+
+        /* Diseño Responsivo para Celulares */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+            
+            header h1 {
+                font-size: 1.6rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tutorial Integral de Desarrollo Móvil Con El Prof</h1>
+        <p>Guía técnica de arquitectura, persistencia, sensores y seguridad</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#versiones">Control de Versiones</a></li>
+            <li><a href="persistencia.html">Persistencia y acceso de datos</a></li>
+            <li><a href="Gestion.html">Gestion de sensores</a></li>
+            <li><a href="recursos.html">Uso de recursos multimedia</a></li>
+            <li><a href="servivionoti.html">Servicion y notificaion</a></li>
+            <li><a href="librerias.html">Librerias y toolkits Desarrollo web</a></li>
+            <li><a href="depuracion.html">Depuración y seguridad</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- TEMA 1 -->
+        <section id="versiones">
+            <h2>1. Control de Versiones</h2>
+            <h3 class="sub-def">Definición y Fundamentos</h3>
+            <p>Un sistema de control de versiones (VCS) es una categoría de software que registra y administra de forma cronológica todas las modificaciones realizadas sobre los archivos de un proyecto de software. Permite aislar entornos de desarrollo, auditar contribuciones y recuperar estados anteriores estables ante fallos imprevistos.</p>
+            
+            <h3 class="sub-tipos">Tipos de Sistemas de Control de Versiones</h3>
+            <ul>
+                <li><strong>Sistemas Locales:</strong> Almacenan los cambios y diferencias (deltas) en una base de datos local dentro de la misma estación de trabajo. <em>Ventaja:</em> Simplicidad analítica. <em>Desventaja:</em> Punto único de fallo físico (daño de disco).</li>
+                <li><strong>Sistemas Centralizados (CVCS):</strong> Emplean un servidor único que concentra el repositorio y el historial de versiones (ej. SVN). <em>Ventaja:</em> Control administrativo centralizado. <em>Desventaja:</em> Dependencia absoluta de la red y del servidor central.</li>
+                <li><strong>Sistemas Distribuidos (DVCS):</strong> Cada nodo o cliente clona el repositorio completo, incluyendo el historial íntegro de cambios (ej. Git). <em>Ventaja:</em> Operación offline completa y redundancia robusta. <em>Desventaja:</em> Curva de aprendizaje técnica más elevada.</li>
+            </ul>
+
+            <h3 class="sub-func">Funcionamiento, Rastreo y Gestión de Cambios</h3>
+            <p>El funcionamiento de un DVCS se basa en el registro de instantáneas (snapshots). El rastreo de cambios se efectúa asignando un identificador criptográfico único (hash SHA) a cada confirmación (commit). La gestión colaborativa se orquesta mediante ramificaciones (branching) y fusiones (merging), permitiendo aislar características experimentales y resolver conflictos de código de manera estructurada.</p>
+            <p><strong>Ejemplos industriales:</strong> Git (respaldado por plataformas como GitHub y GitLab) y Subversion (SVN).</p>
+        </section>
+
+        <!-- TEMA 2 -->
+        <section id="persistencia">
+            <h2>2. Persistencia y Acceso a Datos</h2>
+            <h3 class="sub-def">Definición y Características</h3>
+            <p>La persistencia de datos engloba los mecanismos de hardware y software que permiten a una aplicación móvil conservar la información de manera duradera en medios de almacenamiento no volátiles, garantizando su disponibilidad tras apagar el dispositivo o cerrar el proceso de la app.</p>
+
+            <h3 class="sub-tipos">Formas de Persistencia en Dispositivos Móviles</h3>
+            <ul>
+                <li><strong>Archivos locales:</strong> Almacenamiento directo en el sistema de archivos del dispositivo (texto plano, JSON, XML) utilizado habitualmente para configuraciones o recursos estáticos.</li>
+                <li><strong>Bases de datos locales:</strong> Sistemas autogestionados y embebidos, destacando <em>SQLite</em> y Realm, ideales para estructurar relaciones complejas de datos offline.</li>
+                <li><strong>Bases de datos remotas mediante Servicios Web:</strong> Arquitecturas cliente-servidor donde la aplicación consume APIs (REST o GraphQL) para sincronizar datos con la nube.</li>
+            </ul>
+
+            <h3 class="sub-func">Mecanismos de Control y Autenticación</h3>
+            <p>Para optimizar el acceso a medios persistentes se emplean bibliotecas de clases nativas, controladores directos de SQLite y mapeadores relacionales de objetos (ORM como Room en Android). Asimismo, el consumo de servicios web requiere procesos de autenticación seguros basados en tokens (JWT o OAuth 2.0) para validar la sesión del usuario.</p>
+        </section>
+
+        <!-- TEMA 3 -->
+        <section id="sensores">
+            <h2>3. Gestión de Sensores</h2>
+            <h3 class="sub-def">Definición y Tipología</h3>
+            <p>Los sensores son componentes físicos integrados en los dispositivos móviles capaces de capturar y transducir magnitudes físicas o químicas del entorno o del estado cinemático del equipo en señales eléctricas interpretables por el sistema operativo.</p>
+            <ul>
+                <li><strong>Sensores de Movimiento:</strong> Acelerómetros, giroscopios y vectores de rotación que miden fuerzas de aceleración y velocidad angular en ejes tridimensionales (X, Y, Z).</li>
+                <li><strong>Sensores de Posición:</strong> Magnetómetros y receptores de geolocalización (GPS) orientados a determinar la orientación espacial absoluta y las coordenadas terrestres.</li>
+                <li><strong>Sensores de Entorno:</strong> Sensores de luz ambiental, proximidad, barómetros y termómetros orientados a adaptar la interfaz o recopilar métricas ambientales.</li>
+            </ul>
+
+            <h3 class="sub-func">Proceso de Gestión</h3>
+            <p>El ciclo de vida de la gestión comprende tres fases críticas: <strong>1) Habilitación</strong> (verificación y solicitud explícita de permisos de hardware en tiempo de ejecución), <strong>2) Obtención</strong> (suscripción a un listener o proveedor de eventos del sensor) y <strong>3) Procesamiento</strong> (filtrado matemático y normalización de los datos crudos para evitar consumo excesivo de batería).</p>
+        </section>
+
+        <!-- TEMA 4 -->
+        <section id="multimedia">
+            <h2>4. Uso de Recursos Multimedia</h2>
+            <h3 class="sub-def">Definición y Tipos de Recursos</h3>
+            <p>El uso de recursos multimedia se refiere a la integración y manipulación de contenidos audiovisuales enriquecidos dentro del ciclo de vida de una aplicación móvil para potenciar la experiencia de usuario (UX).</p>
+            <ul>
+                <li><strong>Imágenes y Gráficos:</strong> Formatos rasterizados (PNG, JPEG, WebP) y vectoriales (SVG).</li>
+                <li><strong>Audio y Video:</strong> Contenedores y codecs de streaming y reproducción local (MP3, AAC, MP4, H.264).</li>
+                <li><strong>Elementos Dinámicos:</strong> Animaciones vectoriales y gráficos renderizados en tiempo real mediante APIs de Canvas o motores gráficos especializados.</li>
+            </ul>
+
+            <h3 class="sub-func">Estructura y Componentes de Software</h3>
+            <p>A nivel de arquitectura de proyectos, los recursos se organizan en directorios dedicados (como <code>res/drawable</code> o <code>res/raw</code> en entornos móviles). Los componentes de software encargados de su ejecución incluyen clases gestoras de alto nivel como <code>MediaPlayer</code>, <code>ExoPlayer</code> y vistas especializadas de renderizado visual.</p>
+        </section>
+
+        <!-- TEMA 5 -->
+        <section id="servicios">
+            <h2>5. Servicios y Notificaciones</h2>
+            <h3 class="sub-def">Definición y Tareas en Segundo Plano</h3>
+            <p>Los servicios son componentes de la aplicación carentes de interfaz gráfica que operan en segundo plano para ejecutar operaciones prolongadas de larga duración (sincronización de bases de datos, reproducción de audio, descargas pesadas) sin bloquear el hilo principal de la interfaz (UI Thread).</p>
+            
+            <h3 class="sub-tipos">Tratamiento de Notificaciones y Cloud Computing</h3>
+            <p>El tratamiento de notificaciones se gestiona a través de administradores de alertas locales (NotificationManager), capaces de desplegar avisos emergentes o barras de estado interactivas. A nivel de infraestructura, se integran servicios de cómputo en la nube (como Firebase Cloud Messaging - FCM) para el envío masivo y remoto de notificaciones Push.</p>
+        </section>
+
+        <!-- TEMA 6 -->
+        <section id="librerias">
+            <h2>6. Librerías y Toolkits para Desarrollo Móvil</h2>
+            <h3 class="sub-def">Diferenciación Conceptual</h3>
+            <p>Una <strong>Librería</strong> es un conjunto de subrutinas o clases reutilizables enfocadas en resolver un problema específico y modular (ej. bibliotecas de compresión, parseo JSON o gestión de red). En contraste, un <strong>Toolkit (o SDK)</strong> constituye un entorno integral de desarrollo provisto de herramientas de compilación, depuración, empaquetado y librerías base que definen la estructura arquitectónica global de la plataforma.</p>
+            <p><strong>Ejemplos de Toolkits:</strong> Android SDK, Flutter SDK, React Native.</p>
+        </section>
+
+        <!-- TEMA 7 -->
+        <section id="depuracion">
+            <h2>7. Depuración y Seguridad</h2>
+            <h3 class="sub-def">Definición y Alcance</h3>
+            <p>La <em>depuración (debugging)</em> es el proceso metódico de rastreo, aislamiento y corrección de anomalías o fallos lógicos en el código fuente. Por otro lado, la <em>seguridad móvil</em> abarca la protección contra ingeniería inversa, la encriptación de datos sensibles en reposo y el tránsito seguro de información mediante protocolos cifrados (TLS/HTTPS).</p>
+
+            <h3 class="sub-func">Herramientas de Depuración en el IDE</h3>
+            <p>Los entornos de desarrollo móvil modernos integran consolas de registro en tiempo real (Logcat), puntos de interrupción condicionales (Breakpoints), inspectores de rendimiento de memoria (Profilers) y analizadores estáticos de código para garantizar la robustez del software.</p>
+            <hr>
+            <h3>Referencias y Bibliografía Técnica</h3>
+            <ul>
+                <li>Documentación oficial de Arquitectura y Desarrollo en Android Developers.</li>
+                <li>Pro-Git Book: Control de Versiones Distribuido (git-scm.com).</li>
+                <li>Estándares de Seguridad OWASP Mobile Top 10.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

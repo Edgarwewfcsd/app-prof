@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depuración y Seguridad - Tutorial Móvil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #e3f2fd; /* Fondo azul claro */
+            color: #263238;
+        }
+
+        header {
+            background: #0d47a1;
+            color: #ffffff;
+            padding: 2.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        header p {
+            color: #bbdefb;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #1e88e5;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 28px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+            border-top: 5px solid #1976d2;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        h3.sub-def {
+            color: #0288d1;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-seguridad {
+            color: #7b1fa2;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-herramientas {
+            color: #c2185b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-referencias {
+            color: #00796b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #eceff1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        /* Recuadro con línea para imagen y link de YouTube */
+        .recurso-caja {
+            border: 2px solid #1565c0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 22px;
+            background-color: #f5faff;
+        }
+
+        .recurso-caja h3 {
+            color: #0d47a1;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #90caf9;
+            padding-bottom: 6px;
+        }
+
+        .recurso-caja img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 12px 0;
+            border: 1px solid #bbdefb;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .youtube-link:hover {
+            background-color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+
+            header h1 {
+                font-size: 1.55rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Depuración y Seguridad</h1>
+        <p>Detección de fallos, protección de datos, herramientas del IDE y referencias</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="definicion">
+            <h2>Depuración y Seguridad en Aplicaciones Móviles</h2>
+
+            <h3 class="sub-def">¿Qué es la Depuración (Debugging)?</h3>
+            <p>La depuración es el proceso sistemático de identificar, rastrear, analizar y corregir errores de sintaxis, lógica o ejecución (<em>bugs</em>) y fallos inesperados (<em>crashes</em>) en una aplicación antes y después de publicarla, observando el estado de variables, el flujo de ejecución y los registros del sistema.</p>
+
+            <h3 class="sub-seguridad">¿Qué es la Seguridad en Aplicaciones Móviles?</h3>
+            <p>La seguridad en aplicaciones móviles es el conjunto de prácticas, controles y mecanismos orientados a proteger la confidencialidad, integridad y disponibilidad de la aplicación y de los datos del usuario frente a accesos no autorizados, fugas de información, alteración del código o interceptación de comunicaciones.</p>
+            <ul>
+                <li><strong>Protección de datos y almacenamiento:</strong> Cifrar información sensible (credenciales, tokens, datos personales) y evitar guardar secretos en texto plano dentro del código o archivos expuestos.</li>
+                <li><strong>Comunicaciones seguras:</strong> Utilizar canales cifrados (como HTTPS/TLS) y validar certificados al consumir servicios web o APIs.</li>
+                <li><strong>Permisos y defensa del código:</strong> Solicitar únicamente los permisos indispensables y aplicar técnicas de ofuscación o endurecimiento para dificultar la ingeniería inversa.</li>
+            </ul>
+        </section>
+
+        <section id="herramientas">
+            <h3 class="sub-herramientas">Herramientas de Depuración Incluidas en el Entorno de Desarrollo Móvil</h3>
+            <ul>
+                <li><strong>Consola de registros (Logcat / consola de depuración):</strong> Permite leer mensajes de diagnóstico, advertencias, excepciones y trazas de error (<em>stack traces</em>) generados por el sistema y la aplicación en tiempo real.</li>
+                <li><strong>Puntos de interrupción (Breakpoints) y ejecución paso a paso:</strong> Detienen la ejecución en una línea específica para inspeccionar valores de variables, evaluar expresiones y avanzar línea por línea o función por función.</li>
+                <li><strong>Inspectores de rendimiento y memoria (Profilers):</strong> Monitorean el uso de CPU, memoria RAM, red y consumo energético para detectar fugas de memoria, bloqueos de interfaz o procesos pesados.</li>
+                <li><strong>Emuladores, dispositivos físicos y analizadores:</strong> Permiten probar la app en distintos tamaños de pantalla, versiones del sistema y condiciones de red, además de revisar advertencias estáticas de código y diseño antes de compilar.</li>
+            </ul>
+
+            <h3 class="sub-referencias">Referencias</h3>
+            <ul>
+                <li>Documentación oficial de depuración, rendimiento y seguridad en Android Developers.</li>
+                <li>Guías de arquitectura y desarrollo de aplicaciones móviles del curso.</li>
+                <li>Recursos de referencia sobre pruebas, control de versiones y buenas prácticas de seguridad móvil.</li>
+            </ul>
+
+            <!-- RECUADRO CON LÍNEA PARA IMAGEN Y LINK DE YOUTUBE -->
+            <div id="recursos" class="recurso-caja">
+                <h3>Recurso Visual y Video de YouTube</h3>
+                <img src="ulti.avif" alt="Diagrama de depuración y seguridad en aplicaciones móviles">
+
+                <p><strong>Video de YouTube:</strong> Veamos el suiente video</p>
+                <a class="youtube-link" href="https://youtu.be/Zqg6Kl46_c4" target="_blank" rel="noopener noreferrer">
+                    Ver video en YouTube
+                </a>
+                <script src="script.js"></script>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

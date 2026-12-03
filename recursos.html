@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uso de Recursos Multimedia - Tutorial Móvil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #e3f2fd; /* Fondo azul claro */
+            color: #263238;
+        }
+
+        header {
+            background: #0d47a1;
+            color: #ffffff;
+            padding: 2.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        header p {
+            color: #bbdefb;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #1e88e5;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 28px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+            border-top: 5px solid #1976d2;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        h3.sub-def {
+            color: #0288d1;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-tipos {
+            color: #7b1fa2;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-estructura {
+            color: #c2185b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-componentes {
+            color: #00796b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #eceff1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        /* Recuadro con línea para imagen y link de YouTube */
+        .recurso-caja {
+            border: 2px solid #1565c0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 22px;
+            background-color: #f5faff;
+        }
+
+        .recurso-caja h3 {
+            color: #0d47a1;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #90caf9;
+            padding-bottom: 6px;
+        }
+
+        .recurso-caja img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 12px 0;
+            border: 1px solid #bbdefb;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .youtube-link:hover {
+            background-color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+
+            header h1 {
+                font-size: 1.55rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Uso de Recursos Multimedia</h1>
+        <p>Imágenes, audio, video, animaciones, estructura de carpetas y componentes en apps móviles</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="definicion">
+            <h2>Uso de Recursos Multimedia en Programación Móvil</h2>
+
+            <h3 class="sub-def">Definición</h3>
+            <p>El uso de recursos multimedia en aplicaciones móviles consiste en integrar, gestionar y reproducir contenidos visuales y sonoros —como imágenes, audio, video, animaciones y gráficos dinámicos— para comunicar información de forma clara y mejorar la interacción y experiencia del usuario, cuidando siempre el rendimiento, el tamaño de la aplicación y el consumo de memoria o batería.</p>
+        </section>
+
+        <section id="tipos">
+            <h3 class="sub-tipos">Tipos de Recursos Multimedia Aplicables a la Programación Móvil</h3>
+            <ul>
+                <li><strong>Imágenes:</strong> Gráficos estáticos o íconos en formatos como <code>PNG</code> (transparencia), <code>JPG/JPEG</code> (fotografías con compresión), <code>WebP</code> (alta compresión y calidad) o gráficos vectoriales como <code>SVG</code> / vectores escalables para adaptarse a distintas densidades de pantalla sin perder nitidez.</li>
+                <li><strong>Audio:</strong> Efectos de sonido cortos, notificaciones, música o pistas de voz en formatos como <code>MP3</code>, <code>AAC</code>, <code>OGG</code> o <code>WAV</code>, utilizados tanto desde archivos locales como mediante transmisión (streaming).</li>
+                <li><strong>Video:</strong> Secuencias audiovisuales locales o en streaming (por ejemplo, <code>MP4</code> con códec <code>H.264</code>) empleadas en tutoriales, presentaciones, publicidad o reproducción continua.</li>
+                <li><strong>Animaciones:</strong> Transiciones entre pantallas o componentes, animaciones de propiedades (posición, escala, opacidad, rotación), animaciones cuadro a cuadro o vectoriales ligeras (como animaciones JSON/Lottie) que dan fluidez a la interfaz.</li>
+                <li><strong>Elementos visuales dinámicos:</strong> Gráficos generados o actualizados en tiempo real mediante lienzos de dibujo (<code>Canvas</code>), motores gráficos 2D/3D (como <code>OpenGL ES</code> o <code>Vulkan</code>) o visualizaciones que reaccionan a datos o gestos del usuario.</li>
+            </ul>
+        </section>
+
+        <section id="estructura">
+            <h3 class="sub-estructura">Elementos de la Estructura de Proyectos Donde se Almacenan</h3>
+            <ul>
+                <li><strong>Carpetas de recursos (<code>res/</code>):</strong> En proyectos móviles como Android se organizan en subdirectorios especializados, por ejemplo <code>res/drawable/</code> (imágenes, vectores y recursos gráficos), <code>res/mipmap/</code> (íconos de lanzamiento de la app en distintas densidades), <code>res/raw/</code> (archivos de audio, video o datos sin procesar) y <code>res/anim/</code> o <code>res/animator/</code> (definiciones de animaciones).</li>
+                <li><strong>Carpetas de activos o contenido adicional (<code>assets/</code>):</strong> Directorios donde se guardan archivos externos o paquetes de recursos tal como fueron creados (fuentes, audio, video, animaciones o archivos web) para leerse directamente mediante flujos de entrada.</li>
+                <li><strong>Carpetas de código y vistas:</strong> Módulos donde se vinculan los identificadores de recursos (por ejemplo, <code>R.drawable...</code> o <code>R.raw...</code>) con las pantallas, componentes de interfaz o controladores que los muestran y reproducen.</li>
+            </ul>
+
+            <h3 class="sub-componentes">Componentes de Software en el Uso de Recursos Multimedia</h3>
+            <ul>
+                <li><strong>Componentes de visualización y reproducción:</strong> Controles de interfaz para mostrar imágenes (como <code>ImageView</code>), reproducir video (como <code>VideoView</code> o reproductores avanzados) y clases gestoras de audio/video (como <code>MediaPlayer</code>, <code>SoundPool</code> para efectos cortos o <code>ExoPlayer</code>/<code>Media3</code>).</li>
+                <li><strong>Componentes de dibujo y animación:</strong> Clases de lienzo (<code>Canvas</code>), pinceles/estilos (<code>Paint</code>), controladores de animación y vistas de superficie (<code>SurfaceView</code> / <code>TextureView</code>) para renderizado fluido o de alto rendimiento.</li>
+                <li><strong>Componentes de captura y control del ciclo de vida:</strong> APIs de cámara o micrófono (respetando permisos del usuario), enfoques de carga asíncrona con caché (para evitar congelar la interfaz o agotar la memoria RAM) y liberación de reproductores al pausar o cerrar la pantalla.</li>
+            </ul>
+
+            <!-- RECUADRO CON LÍNEA PARA IMAGEN Y LINK DE YOUTUBE -->
+            <div id="recursos" class="recurso-caja">
+                <h3>Recurso Visual y Video de YouTube</h3>
+                <img src="recursos.jpeg" alt="Diagrama de uso de recursos multimedia en aplicaciones móviles">
+
+                <p><strong>Video de YouTube:</strong> Continua viendo el video para mas informacion</p>
+                <a class="youtube-link" href="https://youtu.be/xnRZnHBsldQ" target="_blank" rel="noopener noreferrer">
+                    Ver video en YouTube
+                </a>
+                <script src="script.js"></script>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

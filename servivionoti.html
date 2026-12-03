@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios y Notificaciones - Tutorial Móvil</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #e3f2fd; /* Fondo azul claro */
+            color: #263238;
+        }
+
+        header {
+            background: #0d47a1;
+            color: #ffffff;
+            padding: 2.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        header p {
+            color: #bbdefb;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #1e88e5;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 28px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+            border-top: 5px solid #1976d2;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        h3.sub-def {
+            color: #0288d1;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-segundo {
+            color: #7b1fa2;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-notif {
+            color: #c2185b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-impl {
+            color: #00796b;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        h3.sub-nube {
+            color: #ef6c00;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #eceff1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        /* Recuadro con línea para imagen y link de YouTube */
+        .recurso-caja {
+            border: 2px solid #1565c0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 22px;
+            background-color: #f5faff;
+        }
+
+        .recurso-caja h3 {
+            color: #0d47a1;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #90caf9;
+            padding-bottom: 6px;
+        }
+
+        .recurso-caja img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 12px 0;
+            border: 1px solid #bbdefb;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .youtube-link:hover {
+            background-color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+
+            header h1 {
+                font-size: 1.55rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Servicios y Notificaciones</h1>
+        <p>Tareas en segundo plano, notificaciones, proveedores de contenido y cómputo en la nube</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="definicion">
+            <h2>Servicios y Notificaciones en Aplicaciones Móviles</h2>
+
+            <h3 class="sub-def">Definición</h3>
+            <p>Los servicios y mecanismos de notificación permiten que una aplicación móvil ejecute procesos, intercambie datos o informe al usuario sobre eventos relevantes incluso cuando la pantalla principal no está activa o la aplicación no está en primer plano, manteniendo una experiencia fluida y responsiva.</p>
+
+            <h3 class="sub-segundo">¿Qué son las Tareas en Segundo Plano en Aplicaciones Móviles?</h3>
+            <p>Las tareas en segundo plano son operaciones que se ejecutan fuera del hilo principal de la interfaz de usuario (<em>UI thread</em>) o mientras la aplicación está minimizada, en segundo plano o cerrada, tales como sincronizar datos, descargar archivos, subir respaldos o reproducir audio continuo. Los sistemas operativos móviles las regulan estrictamente (por ejemplo, con restricciones de batería o trabajos programados) para ahorrar energía y memoria.</p>
+        </section>
+
+        <section id="notificaciones">
+            <h3 class="sub-notif">Tratamiento de Notificaciones en Aplicaciones Móviles</h3>
+            <p>El tratamiento de notificaciones abarca la creación, configuración, envío, visualización y respuesta ante avisos que alertan al usuario sobre novedades, mensajes, recordatorios o estados de procesos.</p>
+            <ul>
+                <li><strong>Notificaciones locales:</strong> Generadas y programadas directamente desde el propio dispositivo o la aplicación (por ejemplo, alarmas o recordatorios locales).</li>
+                <li><strong>Notificaciones push (remotas):</strong> Originadas en un servidor o plataforma en la nube y entregadas al dispositivo a través de un servicio de mensajería del sistema.</li>
+                <li><strong>Canales, prioridades y acciones:</strong> Permiten agrupar avisos, definir sonido/vibración o importancia, mostrar texto o imágenes y ejecutar acciones al tocarlas (como abrir una pantalla específica).</li>
+            </ul>
+        </section>
+
+        <section id="implementacion">
+            <h3 class="sub-impl">Proceso de Implementación: Proveedores de Contenido, Tareas en Segundo Plano y Notificaciones</h3>
+            <ol>
+                <li>
+                    <strong>Proveedores de contenido (Content Providers):</strong> Se define el esquema o modelo de datos expuesto, se implementa la clase o interfaz que gestiona operaciones de consulta, inserción, actualización y eliminación (CRUD) sobre una fuente subyacente (como una base de datos), se configura el identificador/URI y los permisos de acceso, y finalmente los clientes consultan los datos mediante un resolutor (como <code>ContentResolver</code>) de forma controlada y segura.
+                </li>
+                <li>
+                    <strong>Tareas en segundo plano:</strong> Se identifica la naturaleza de la tarea (inmediata, diferida o periódica y dependiente de red/carga), se elige el mecanismo adecuado según el sistema operativo (trabajos diferibles/persistentes, servicios en primer plano con aviso visible si es prolongada, o ejecución asíncrona), se manejan errores y reintentos, y se libera el recurso al concluir.
+                </li>
+                <li>
+                    <strong>Notificaciones:</strong> Se solicitan los permisos de notificación al usuario cuando corresponde, se configura el canal o categoría de notificación, se arma el contenido (título, mensaje, ícono, intención de apertura o botones de acción) y se envía al gestor de notificaciones del sistema para mostrarlo y atender la interacción del usuario.
+                </li>
+            </ol>
+
+            <h3 class="sub-nube">Servicios de Cómputo en la Nube Aplicables a la Programación Móvil</h3>
+            <ul>
+                <li><strong>Mensajería y notificaciones en la nube:</strong> Servicios como <em>Firebase Cloud Messaging (FCM)</em> para enviar notificaciones push a dispositivos Android, iOS o web.</li>
+                <li><strong>Bases de datos y backend en la nube (BaaS):</strong> Plataformas como <em>Firebase</em>, <em>Supabase</em> o <em>AWS Amplify</em> que ofrecen autenticación de usuarios, bases de datos en tiempo real o en la nube, almacenamiento de archivos y funciones serverless.</li>
+                <li><strong>Cómputo, almacenamiento y APIs cloud:</strong> Servidores, funciones bajo demanda, almacenamiento de objetos y servicios de analítica o diagnóstico que descargan procesamiento pesado y permiten sincronización multi-dispositivo.</li>
+            </ul>
+
+            <!-- RECUADRO CON LÍNEA PARA IMAGEN Y LINK DE YOUTUBE -->
+            <div id="recursos" class="recurso-caja">
+                <h3>Recurso Visual y Video de YouTube</h3>
+                <img src="noti.jpg" alt="Diagrama de servicios, tareas en segundo plano y notificaciones móviles">
+
+                <p><strong>Video de YouTube:</strong>Veamos el video a continuacion</p>
+                <a class="youtube-link" href="https://youtu.be/JlWX_AYmbHU" target="_blank" rel="noopener noreferrer">
+                    Ver video en YouTube
+                </a>
+                <script src="script.js"></script>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
